@@ -25,10 +25,10 @@ const STATISTIK = [
 
 const ANGKA_PENTING = [
   {
-    nilai: 30.3,
-    desimal: 1,
+    nilai: 31.14,
+    desimal: 2,
     sufiks: ' juta',
-    uraian: 'investor pasar modal tercatat per 7 Agustus 2026, bertambah sekitar 9,9 juta sejak akhir 2025.',
+    uraian: 'investor pasar modal tercatat per akhir Agustus 2026, bertambah sekitar 10,8 juta sejak akhir 2025.',
     sumber: 'Sumber: KSEI',
   },
   {
@@ -597,10 +597,11 @@ export default function Beranda() {
       if (el && id === 'mulai') sorotkanSetelahTenang()
     }
     pewaktu = setTimeout(coba, tunda)
+    const w = sorot.current
     return () => {
       clearTimeout(pewaktu)
-      clearTimeout(sorot.current.periksa)
-      sorot.current.menunggu = false
+      clearTimeout(w.periksa)
+      w.menunggu = false
     }
     // key ikut dipantau supaya mengeklik tautan yang sama dua kali tetap menggulir.
   }, [hash, key, sorotkanSetelahTenang])
